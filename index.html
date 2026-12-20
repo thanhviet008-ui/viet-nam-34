@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIỆT NAM 34 – KHÁM PHÁ BẢN ĐỒ HÀNH CHÍNH</title>
+<meta name="description" content="Bản đồ tương tác 34 tỉnh, thành phố Việt Nam sau sắp xếp đơn vị hành chính năm 2025.">
+<link rel="stylesheet" href="tai-nguyen/css/app.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230b6fb8'/%3E%3Ctext x='32' y='42' font-size='28' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3E34%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div id="ung-dung">
+  <header class="dau-trang">
+    <div class="thuong-hieu">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="currentColor" opacity=".15"/><path d="M24 4a20 20 0 1 0 0 40a20 20 0 0 0 0-40Zm0 3c3 3.5 5 9 5.4 15H18.6C19 16 21 10.5 24 7Zm-8.4 15H7.1A17 17 0 0 1 19 8.1c-1.9 3.7-3.1 8.6-3.4 13.9Zm0 4c.3 5.3 1.5 10.2 3.4 13.9A17 17 0 0 1 7.1 26h8.5Zm3 0h10.8c-.4 6-2.4 11.5-5.4 15c-3-3.5-5-9-5.4-15Zm13.8 0h8.5A17 17 0 0 1 29 39.9c1.9-3.7 3.1-8.6 3.4-13.9Zm0-4c-.3-5.3-1.5-10.2-3.4-13.9A17 17 0 0 1 40.9 22h-8.5Z" fill="currentColor"/></svg>
+      </div>
+      <div>
+        <h1><span class="so34">VIỆT NAM 34</span><span class="phu-de">KHÁM PHÁ BẢN ĐỒ HÀNH CHÍNH</span></h1>
+        <p class="dong-phu">Khám phá 34 tỉnh, thành phố Việt Nam sau sắp xếp đơn vị hành chính.</p>
+      </div>
+    </div>
+    <nav class="thanh-muc" aria-label="Chuyên mục">
+      <button class="muc dang-chon" data-trang="kham-pha">🗺️ <span>Khám phá</span></button>
+      <button class="muc" data-trang="xep-hang">🏆 <span>Bảng xếp hạng</span></button>
+      <button class="muc" data-trang="so-sanh">⚖️ <span>So sánh</span></button>
+      <button class="muc" data-trang="luyen-tap">🎯 <span>Luyện tập</span></button>
+      <button class="muc" data-trang="nguon">📚 <span>Nguồn dữ liệu</span></button>
+    </nav>
+    <div class="cong-cu-dau">
+      <button id="nut-giao-vien" class="nut-tron" title="Chế độ giáo viên: ẩn tên, ẩn thông tin để kiểm tra học sinh">🧑‍🏫</button>
+      <button id="nut-toan-man-hinh" class="nut-tron" title="Toàn màn hình (phím F)">⛶</button>
+      <button id="nut-giao-dien" class="nut-tron" title="Đổi giao diện sáng / tối">🌙</button>
+    </div>
+  </header>
+
+  <div id="thanh-giao-vien" class="thanh-giao-vien" hidden>
+    <strong>Chế độ giáo viên</strong>
+    <label><input type="checkbox" id="gv-an-ten"> Ẩn tên tỉnh, thành phố</label>
+    <label><input type="checkbox" id="gv-an-thong-tin"> Ẩn thông tin (bấm vào từng mục để hiện)</label>
+    <button id="gv-ngau-nhien" class="nut">🎲 Chọn ngẫu nhiên một địa phương</button>
+    <button id="gv-hien-dap-an" class="nut nut-nhan">👁 Hiện đáp án</button>
+    <button id="gv-dong" class="nut nut-phang">Đóng</button>
+  </div>
+
+  <main>
+    <!-- ================= KHÁM PHÁ ================= -->
+    <section id="trang-kham-pha" class="trang dang-hien">
+      <div class="khung-chon">
+        <div class="khung-chon-dau">
+          <strong>Tên tỉnh, thành phố</strong>
+          <div class="tim-kiem">
+            <input id="o-tim-tinh" type="search" placeholder="Tìm nhanh (gõ có dấu hoặc không dấu)…" autocomplete="off" aria-label="Tìm tỉnh, thành phố">
+          </div>
+          <button id="nut-toan-quoc" class="nut nut-nhan" title="Quay về bản đồ toàn quốc">🇻🇳 Toàn quốc</button>
+        </div>
+        <div id="luoi-nut-tinh" class="luoi-nut-tinh" role="listbox" aria-label="34 tỉnh, thành phố"></div>
+      </div>
+
+      <div class="khung-chinh">
+        <div class="khung-ban-do">
+          <div class="thanh-ban-do">
+            <div id="nhom-che-do-qg" class="nhom-nut">
+              <span class="nhan-nhom">Bản đồ:</span>
+              <button class="nut-chuyen dang-chon" data-lop="hanhChinh">Hành chính</button>
+              <button class="nut-chuyen" data-lop="danSo">Dân số</button>
+              <button class="nut-chuyen" data-lop="dienTich">Diện tích</button>
+              <button class="nut-chuyen" data-lop="matDo">Mật độ dân số</button>
+            </div>
+            <div id="nhom-che-do-tinh" class="nhom-nut" hidden>
+              <span class="nhan-nhom">Chế độ:</span>
+              <button class="nut-chuyen dang-chon" data-che-do="1">1. Hình dạng</button>
+              <button class="nut-chuyen" data-che-do="2">2. Hành chính cấp xã</button>
+              <button class="nut-chuyen" data-che-do="3">3. Trước và sau sáp nhập</button>
+            </div>
+            <div class="nhom-nut nhom-bat-tat">
+              <label><input type="checkbox" id="bat-ten" checked> Tên địa phương</label>
+              <label><input type="checkbox" id="bat-ranh-cu"> Ranh giới tỉnh cũ</label>
+              <label><input type="checkbox" id="bat-ranh-moi" checked> Ranh giới mới</label>
+            </div>
+          </div>
+          <div id="ban-do" class="ban-do" aria-label="Bản đồ">
+            <svg id="svg-ban-do" role="img"></svg>
+            <div class="nut-zoom">
+              <button id="zoom-vao" title="Phóng to">+</button>
+              <button id="zoom-ra" title="Thu nhỏ">−</button>
+              <button id="zoom-lai" title="Về khung vừa vặn">⤢</button>
+            </div>
+            <div id="ban-do-nho" class="ban-do-nho" hidden title="Vị trí trên lãnh thổ Việt Nam"><svg></svg></div>
+            <div id="chu-giai" class="chu-giai"></div>
+            <div id="chu-thich-nguon" class="chu-thich-nguon">Ranh giới: Bản đồ tham khảo ĐVHC – NXB Tài nguyên – Môi trường và Bản đồ Việt Nam (Bộ NN&amp;MT), qua bộ dữ liệu mở · Cập nhật 20/9/2026</div>
+            <div id="dang-tai" class="dang-tai" hidden>Đang tải bản đồ…</div>
+            <div id="chu-giai-noi" class="o-noi" hidden></div>
+          </div>
+          <div class="thanh-xuat">
+            <button id="xuat-png" class="nut nut-phang">⬇ Tải ảnh PNG</button>
+            <button id="xuat-svg" class="nut nut-phang">⬇ Tải SVG</button>
+            <button id="xuat-pdf" class="nut nut-phang">🖨 In / Lưu PDF bảng thông tin</button>
+          </div>
+        </div>
+
+        <aside id="bang-thong-tin" class="bang-thong-tin" aria-live="polite"></aside>
+      </div>
+    </section>
+
+    <!-- ================= XẾP HẠNG ================= -->
+    <section id="trang-xep-hang" class="trang">
+      <div class="tieu-de-trang">
+        <h2>🏆 BẢNG XẾP HẠNG ĐỊA LÍ VIỆT NAM</h2>
+        <p>Thứ hạng được phần mềm tự tính từ cùng một bộ số liệu của 34 tỉnh, thành phố. Bấm vào tên để mở bản đồ.</p>
+      </div>
+      <div class="thanh-loc">
+        <label>Tiêu chí
+          <select id="xh-tieu-chi">
+            <option value="dienTich">Diện tích tự nhiên</option>
+            <option value="danSo">Quy mô dân số</option>
+            <option value="matDo">Mật độ dân số</option>
+            <option value="tongXa">Tổng số đơn vị hành chính cấp xã</option>
+            <option value="soXa">Số xã</option>
+            <option value="soPhuong">Số phường</option>
+            <option value="soDacKhu">Số đặc khu</option>
+          </select>
+        </label>
+        <label>Thứ tự
+          <select id="xh-thu-tu"><option value="giam">Giảm dần</option><option value="tang">Tăng dần</option></select>
+        </label>
+        <label class="mo-rong">Tìm <input id="xh-tim" type="search" placeholder="Tên tỉnh, thành phố…"></label>
+      </div>
+      <div class="xh-luoi">
+        <div class="the"><div id="xh-bieu-do" class="xh-bieu-do"></div></div>
+        <div class="the cuon"><table id="xh-bang" class="bang"></table></div>
+      </div>
+    </section>
+
+    <!-- ================= SO SÁNH ================= -->
+    <section id="trang-so-sanh" class="trang">
+      <div class="tieu-de-trang">
+        <h2>⚖️ SO SÁNH CÁC TỈNH, THÀNH PHỐ</h2>
+        <p>Chọn từ 2 đến 4 địa phương. Chế độ <b>cùng tỉ lệ</b> vẽ các hình theo cùng một tỉ lệ (phép chiếu đồng diện tích) để thấy đúng độ lớn thật.</p>
+      </div>
+      <div class="thanh-loc">
+        <label class="mo-rong">Thêm địa phương <select id="ss-chon"></select></label>
+        <div id="ss-chip" class="chip-nhom"></div>
+        <label><input type="checkbox" id="ss-cung-ti-le" checked> Cùng tỉ lệ</label>
+      </div>
+      <div id="ss-hinh" class="ss-hinh the"></div>
+      <div class="ss-luoi">
+        <div class="the cuon"><table id="ss-bang" class="bang"></table></div>
+        <div class="the"><div id="ss-bieu-do"></div></div>
+      </div>
+    </section>
+
+    <!-- ================= LUYỆN TẬP ================= -->
+    <section id="trang-luyen-tap" class="trang">
+      <div class="tieu-de-trang">
+        <h2>🎯 LUYỆN TẬP</h2>
+        <p>Mỗi lượt 10 câu. Chọn dạng câu hỏi rồi bấm <b>Bắt đầu</b>.</p>
+      </div>
+      <div class="thanh-loc">
+        <label>Dạng câu hỏi
+          <select id="lt-dang">
+            <option value="tron">Tổng hợp các dạng</option>
+            <option value="hinh">Nhìn hình dạng đoán tên</option>
+            <option value="vitri">Xác định vị trí trên bản đồ</option>
+            <option value="tinhcu">Nhận biết tỉnh, thành cũ được sáp nhập</option>
+            <option value="solieu">Diện tích, dân số và thứ hạng</option>
+            <option value="tiepgiap">Các tỉnh, thành tiếp giáp</option>
+            <option value="bang">Khai thác bảng số liệu và biểu đồ</option>
+          </select>
+        </label>
+        <button id="lt-bat-dau" class="nut nut-nhan">▶ Bắt đầu</button>
+        <div id="lt-diem" class="lt-diem"></div>
+      </div>
+      <div id="lt-khung" class="lt-khung the"></div>
+    </section>
+
+    <!-- ================= NGUỒN ================= -->
+    <section id="trang-nguon" class="trang">
+      <div class="tieu-de-trang">
+        <h2>📚 NGUỒN DỮ LIỆU VÀ KIỂM TRA</h2>
+      </div>
+      <div id="nguon-noi-dung" class="nguon-noi-dung"></div>
+    </section>
+  </main>
+
+  <footer class="chan-trang">
+    <div class="khau-hieu">ĐỊA LÝ QUANH TA – KHÁM PHÁ THẾ GIỚI TỪ NHỮNG ĐIỀU GẦN GŨI</div>
+  </footer>
+</div>
+
+<div id="hop-thoai" class="hop-thoai" hidden>
+  <div class="hop-thoai-noi" role="dialog" aria-modal="true">
+    <button class="dong-hop-thoai" title="Đóng">✕</button>
+    <div id="hop-thoai-noi-dung"></div>
+  </div>
+</div>
+<div id="o-goi-y" class="o-goi-y" hidden></div>
+<div id="vung-in" class="vung-in"></div>
+
+<script src="thu-vien/d3.min.js"></script>
+<script src="thu-vien/topojson-client.min.js"></script>
+<script src="du-lieu/thong-ke/tinh-34.js"></script>
+<script src="du-lieu/thong-ke/don-vi-cap-xa.js"></script>
+<script src="du-lieu/thong-ke/dia-li-bo-sung.js"></script>
+<script src="du-lieu/nguon.js"></script>
+<script src="du-lieu/ban-do/toan-quoc.js"></script>
+<script src="tai-nguyen/js/du-lieu.js"></script>
+<script src="tai-nguyen/js/ban-do.js"></script>
+<script src="tai-nguyen/js/thong-tin.js"></script>
+<script src="tai-nguyen/js/xep-hang.js"></script>
+<script src="tai-nguyen/js/so-sanh.js"></script>
+<script src="tai-nguyen/js/luyen-tap.js"></script>
+<script src="tai-nguyen/js/app.js"></script>
+</body>
+</html>
